@@ -25,6 +25,10 @@ Trag die Antworten dann unten unter „Kunde“ ein, damit spätere Chats sie ke
   Deployment, Tests, SEO, Formulare). Prüfe damit, ob es einen passenden, gut bewerteten
   Skill gibt, und schlag ihn dem Nutzer vor, statt alles von Grund auf selbst zu bauen.
 
+## Zusammenarbeit
+
+- Den Nutzer (Bleron) **duzen**, nicht siezen.
+
 ## Kunde
 
 - **Name:** Malergeschäft Stefan Metzger (Einmannbetrieb, Inhaber Stefan Metzger)
