@@ -148,7 +148,8 @@
       const selected = selection();
       picture = (i + selected.length) % selected.length;
       const img = $('img', selected[picture]);
-      big.src = img.currentSrc || img.src;
+      const shown = img.currentSrc || img.src;
+      big.src = img.dataset.full ? base + img.dataset.full + (shown.endsWith('.avif') ? '.avif' : '.webp') : shown;
       const text = img.dataset.alt || img.alt;
       big.alt = text;
       bigCaption.textContent = text + ' · ' + (picture + 1) + ' / ' + selected.length;

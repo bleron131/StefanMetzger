@@ -99,6 +99,9 @@ h1 em{font-weight:400;color:var(--rose)}
 
 /* ---------- Leistungen ---------- */
 .services{padding-block:clamp(44px,6vw,90px);display:grid;grid-template-columns:.78fr 1.22fr;gap:7%}
+.services-lead{margin:18px 0 10px;max-width:34ch}
+.services-lead strong{font-weight:700;color:var(--red)}
+.services-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .service{border-top:1px solid var(--line);padding:0}
 .service:last-child{border-bottom:1px solid var(--line)}
 .service--innen{--pigment:#a43038}
@@ -121,6 +124,19 @@ h1 em{font-weight:400;color:var(--rose)}
 .servicephotos figcaption,.bio figcaption{font:21px/1.15 Script,cursive}
 .servicephotos figcaption{padding-top:7px}
 
+/* ---------- Stärken ---------- */
+.strengths{padding-block:0 clamp(30px,4vw,56px)}
+.strengths ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;list-style:none;margin:0;padding:clamp(18px,2.4vw,28px) 0;border-block:1px solid var(--line)}
+.strengths li{--pigment:#a43038;display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border:1px solid var(--line);border-radius:999px;background:#fffdf7;font:700 12px/1.2 DM,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--ink);transition:transform var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.strengths li::before{content:"";flex:none;width:14px;height:14px;border-radius:60% 40% 55% 35%;background:var(--pigment);transform:rotate(-7deg);box-shadow:1px 1px 0 #0002}
+.strengths li:nth-child(2){--pigment:#778574}
+.strengths li:nth-child(3){--pigment:#c9ab82}
+.strengths li:nth-child(4){--pigment:#5f7486}
+.strengths li:nth-child(5){--pigment:#6f8a5b}
+.strengths li:nth-child(6){--pigment:#8fa57c}
+.strengths li:nth-child(7){--pigment:#b8743d}
+@media (hover:hover){.strengths li:hover{transform:translateY(-2px);border-color:var(--pigment)}}
+.bio .passion{width:min(100%,300px);margin:8px 0 6px;border-radius:0;mix-blend-mode:multiply}
 /* ---------- Über mich ---------- */
 .bio{padding:20px 0 clamp(45px,6vw,88px);display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center}
 .bio img{width:100%;height:auto;display:block;border-radius:70px 22px 48px 15px}
