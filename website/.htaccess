@@ -1,0 +1,79 @@
+# ==========================================================================
+#  Malergeschäft Stefan Metzger · Apache-Konfiguration
+#  Für Apache 2.4 (z. B. Hostpoint, Infomaniak, cyon, METANET).
+#  Benötigt mod_rewrite und mod_headers (bei Schweizer Hostern Standard).
+# ==========================================================================
+
+Options -Indexes -MultiViews
+AddDefaultCharset utf-8
+DirectoryIndex index.html
+
+# ---------- Fehlerseite ----------
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # ---------- Immer HTTPS (auch hinter einem Proxy wie Cloudflare) ----------
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+  # ---------- Ohne www → mit www ----------
+  RewriteCond %{HTTP_HOST} ^maler-metzger\.ch$ [NC]
+  RewriteRule ^ https://www.maler-metzger.ch%{REQUEST_URI} [R=301,L,NE]
+
+  # ---------- Alte Jimdo-Adressen auf die neuen Abschnitte umleiten ----------
+  RewriteRule ^malerarbeiten/?$ /#leistungen [R=301,L,NE]
+  RewriteRule ^(?:%C3%BC|ü|ue|u)ber-mich/?$ /#person [R=301,L,NE,NC]
+  RewriteRule ^bildergalerie/?$ /#galerie [R=301,L,NE]
+  RewriteRule ^links/?$ /#links [R=301,L,NE]
+  RewriteRule ^kontakt/?$ /#kontakt [R=301,L,NE]
+  RewriteRule ^about/?$ /impressum/ [R=301,L]
+  RewriteRule ^j/privacy/?$ /datenschutz/ [R=301,L]
+  RewriteRule ^(impressum|datenschutz)\.html$ /$1/ [R=301,L]
+
+  # ---------- Versteckte Dateien sperren (z. B. .git, .env) ----------
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>
+
+# ---------- Sicherheits-Header ----------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # Caching: HTML immer frisch, Bilder/Schriften/CSS/JS lange
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(avif|webp|jpg|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+ServerSignature Off
+
+# ---------- Dateitypen ----------
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ---------- Komprimierung ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml application/xml
+</IfModule>
