@@ -70,10 +70,11 @@
 
   /* ---------- Projektbilder im Kopfbereich ---------- */
   const slides = [
+    { src: 'fassade-balkon', gross: true, title: 'Fassade mit Holzbalkon', alt: 'Helle Fassade mit Holzbalkon, davor das Firmenfahrzeug' },
     { src: 'fassade-giebel-rotbraun', title: 'Holzfassade mit Fensterläden', alt: 'Rotbraunes Holzhaus mit grünen Fensterläden' },
-    { src: 'innen-kueche-rot', title: 'Farbe in der Küche', alt: 'Glänzend rote Küchenfronten vor einer warmgelben Wand' },
-    { src: 'innen-wohnzimmer', title: 'Ein Wohnraum in Naturtönen', alt: 'Wohnraum mit cremefarbenen Wänden und Holzmöbeln' },
-    { src: 'innen-farblinien', title: 'Linien an der Wand', alt: 'Violette und rosa Farbstreifen entlang einer Innenwand' }
+    { src: 'innen-kueche-rot', gross: true, title: 'Farbe in der Küche', alt: 'Glänzend rote Küchenfronten vor einer warmgelben Wand' },
+    { src: 'innen-wohnzimmer', gross: true, title: 'Ein Wohnraum in Naturtönen', alt: 'Wohnraum mit cremefarbenen Wänden und Holzmöbeln' },
+    { src: 'innen-farblinien', gross: true, title: 'Linien an der Wand', alt: 'Violette und rosa Farbstreifen entlang einer Innenwand' }
   ];
   const photo = $('#project');
   if (photo) {
@@ -87,7 +88,9 @@
     const changeSlide = step => {
       active = (active + step + slides.length) % slides.length;
       const s = slides[active];
-      if (source) source.srcset = base + 'img/' + s.src + '.avif';
+      const set = ext => base + 'img/' + s.src + '.' + ext + (s.gross ? ' 900w, ' + base + 'img/' + s.src + '-gross.' + ext + ' 1800w' : '');
+      if (source) source.srcset = set('avif');
+      photo.srcset = set('webp');
       photo.src = base + 'img/' + s.src + '.webp';
       photo.alt = s.alt;
       caption.textContent = s.title;

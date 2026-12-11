@@ -27,6 +27,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Nur für die Vorschau: Google soll diese Adresse nicht aufnehmen.
+      # Die echte Website (maler-metzger.ch) bleibt davon unberührt.
+      - name: Vorschau nicht indexieren
+        run: |
+          find website -name '*.html' -exec sed -i 's|<meta name="robots" content="[^"]*">|<meta name="robots" content="noindex, nofollow">|' {} +
+          grep -c 'noindex' website/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website

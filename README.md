@@ -15,6 +15,7 @@ ohne Cookies und ohne Tracking. Das Kontaktformular braucht PHP.
 | `website/.htaccess` | HTTPS, Sicherheits-Header, Caching, Weiterleitungen (Apache) |
 | `website/css`, `js`, `img`, `fonts` | Gestaltung, Bedienung, Bilder (AVIF + WebP), Schriften (lokal) |
 | `original/` | Ursprüngliche Designvorschau (eine Datei), nur zum Vergleich, **nicht hochladen** |
+| `praesentation/` | PDF-Vorschau für den Kunden (Vorher/Nachher, Vorteile, QR-Code), **nicht hochladen** |
 
 ## Vor dem Livegang ausfüllen
 
@@ -37,6 +38,10 @@ Danach veröffentlicht `.github/workflows/pages.yml` bei jeder Änderung auf `ma
 Ordner `website/` (Adresse: `https://bleron131.github.io/StefanMetzger/`). Unter „Actions“ sieht man,
 ob es geklappt hat. Das Kontaktformular funktioniert dort nicht (GitHub kann kein PHP); es zeigt
 dann den Hinweis, anzurufen.
+
+Die Vorschau ist für Google gesperrt: Beim Veröffentlichen setzt der Workflow auf allen Seiten
+`noindex`. Die Dateien in `website/` selbst bleiben unverändert, damit die echte Website später normal
+bei Google erscheint.
 
 ## Hosting
 
