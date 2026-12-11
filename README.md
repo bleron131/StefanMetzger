@@ -15,7 +15,7 @@ ohne Cookies und ohne Tracking. Das Kontaktformular braucht PHP.
 | `website/.htaccess` | HTTPS, Sicherheits-Header, Caching, Weiterleitungen (Apache) |
 | `website/css`, `js`, `img`, `fonts` | Gestaltung, Bedienung, Bilder (AVIF + WebP), Schriften (lokal) |
 | `original/` | Ursprüngliche Designvorschau (eine Datei), nur zum Vergleich, **nicht hochladen** |
-| `praesentation/` | PDF-Vorschau für den Kunden (Vorher/Nachher, Vorteile, QR-Code), **nicht hochladen** |
+| `praesentation/` | PDF-Vorschau («Vorschau Maler Metzger.pdf») für den Kunden (Vorher/Nachher, Vorteile, QR-Code), **nicht hochladen** |
 
 ## Vor dem Livegang ausfüllen
 
