@@ -5,6 +5,8 @@
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Basis-Adresse der Website (funktioniert auf eigener Domain und in Unterordnern, z. B. GitHub Pages)
+  const base = (document.currentScript && document.currentScript.src || location.href).replace(/js\/main\.js.*$/, '');
 
   /* ---------- Sanftes Einblenden beim Scrollen ---------- */
   const revealables = $$('[data-reveal]');
@@ -79,14 +81,14 @@
     let active = 0, preloaded = false;
     const preload = () => {
       if (preloaded) return; preloaded = true;
-      slides.slice(1).forEach(s => { const i = new Image(); i.src = '/img/' + s.src + (supportsAvif ? '.avif' : '.webp'); });
+      slides.slice(1).forEach(s => { const i = new Image(); i.src = base + 'img/' + s.src + (supportsAvif ? '.avif' : '.webp'); });
     };
     const supportsAvif = !!(photo.currentSrc && photo.currentSrc.endsWith('.avif'));
     const changeSlide = step => {
       active = (active + step + slides.length) % slides.length;
       const s = slides[active];
-      if (source) source.srcset = '/img/' + s.src + '.avif';
-      photo.src = '/img/' + s.src + '.webp';
+      if (source) source.srcset = base + 'img/' + s.src + '.avif';
+      photo.src = base + 'img/' + s.src + '.webp';
       photo.alt = s.alt;
       caption.textContent = s.title;
       count.textContent = (active + 1) + ' / ' + slides.length;

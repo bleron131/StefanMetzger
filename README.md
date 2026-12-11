@@ -26,6 +26,18 @@ ohne Cookies und ohne Tracking. Das Kontaktformular braucht PHP.
    Danach in beiden Dateien nach `todo` suchen: es darf nichts mehr übrig sein.
 3. **Bildrechte klären** (siehe unten) und im Impressum den Bildnachweis ergänzen.
 
+## Vorschau auf GitHub Pages
+
+Die Website liegt im Ordner `website/`, nicht im Hauptordner. Deshalb zeigt GitHub Pages mit der
+Einstellung „Deploy from a branch“ nur diese README-Datei an. Richtig einstellen (einmalig):
+
+**Settings → Pages → Build and deployment → Source: „GitHub Actions“** wählen.
+
+Danach veröffentlicht `.github/workflows/pages.yml` bei jeder Änderung auf `main` automatisch den
+Ordner `website/` (Adresse: `https://bleron131.github.io/StefanMetzger/`). Unter „Actions“ sieht man,
+ob es geklappt hat. Das Kontaktformular funktioniert dort nicht (GitHub kann kein PHP); es zeigt
+dann den Hinweis, anzurufen.
+
 ## Hosting
 
 Gedacht für **Apache mit PHP 8.1+** (bei Schweizer Hostern wie Hostpoint, Infomaniak, cyon,
