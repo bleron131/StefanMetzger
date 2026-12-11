@@ -73,7 +73,7 @@ nav a:last-child:hover{background:var(--red-dark);transform:translateY(-1px)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;overflow:hidden;color:var(--paper);background:radial-gradient(ellipse at 85% 90%,#ab5254 0,transparent 65%),#85333e;border-radius:0 0 48% 3% / 0 0 6% 2%}
-.hero .frame{display:grid;grid-template-columns:.87fr 1.13fr;align-items:center;gap:5%;padding-block:clamp(35px,5vw,76px)}
+.hero .frame{display:grid;grid-template-columns:.87fr 1.13fr;align-items:center;column-gap:5%;padding-block:clamp(35px,5vw,76px)}
 .hero :focus-visible{outline-color:var(--paper)}
 .place{display:flex;align-items:center;gap:10px}
 .place::before{content:"";height:1px;width:28px;background:currentColor}
@@ -98,7 +98,7 @@ h1 em{font-weight:400;color:var(--rose)}
 .project-nav .round:hover{background:var(--red-dark)}
 
 /* ---------- Leistungen ---------- */
-.services{padding-block:clamp(44px,6vw,90px);display:grid;grid-template-columns:.78fr 1.22fr;gap:7%}
+.services{padding-block:clamp(44px,6vw,90px);display:grid;grid-template-columns:.78fr 1.22fr;column-gap:7%}
 .services-lead{margin:18px 0 10px;max-width:34ch}
 .services-lead strong{font-weight:700;color:var(--red)}
 .services-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
@@ -138,7 +138,7 @@ h1 em{font-weight:400;color:var(--rose)}
 @media (hover:hover){.strengths li:hover{transform:translateY(-2px);border-color:var(--pigment)}}
 .bio .passion{width:min(100%,300px);margin:8px 0 6px;border-radius:0;mix-blend-mode:multiply}
 /* ---------- Über mich ---------- */
-.bio{padding:20px 0 clamp(45px,6vw,88px);display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center}
+.bio{padding:20px 0 clamp(45px,6vw,88px);display:grid;grid-template-columns:.9fr 1.1fr;column-gap:7%;align-items:center}
 .bio img{width:100%;height:auto;display:block;border-radius:70px 22px 48px 15px}
 .bio figcaption{padding:10px}
 .bio p:not(.eyebrow){margin:15px 0;max-width:56ch}
@@ -148,7 +148,7 @@ h1 em{font-weight:400;color:var(--rose)}
 
 /* ---------- Vorher / Nachher ---------- */
 .work{padding-block:clamp(40px,6vw,88px);background:radial-gradient(ellipse at 20% 80%,#d5dccd,transparent 55%),#e9ece1;border-radius:5% 45% 4% 28% / 3% 6% 2% 5%}
-.work .frame{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:8%}
+.work .frame{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;column-gap:8%}
 .pair{padding:clamp(12px,2vw,24px);border-radius:28px;background:#f9faf4}
 .compare{--pos:50%;position:relative;width:min(100%,320px);margin:0 auto;aspect-ratio:1/2;overflow:hidden;border-radius:18px;background:#d9ddd2;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .compare picture{display:block;height:100%}
@@ -207,7 +207,7 @@ dialog[open]::backdrop{animation:fade .22s ease-out}
 
 /* ---------- Kontakt ---------- */
 .enquiry{padding-block:clamp(40px,6vw,85px);background:#eedfd6;border-radius:50% 4% 0 0 / 5% 2% 0 0}
-.enquirygrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;align-items:center}
+.enquirygrid{display:grid;grid-template-columns:.8fr 1.2fr;column-gap:8%;align-items:center}
 .enquirygrid>div>p:not(.eyebrow){max-width:35ch;margin:20px 0}
 .telephone{display:inline-block;font:clamp(1.6rem,3vw,2.7rem)/1.1 Atelier,Georgia,serif;text-decoration:none;letter-spacing:-.055em;border-bottom:1px solid var(--ink);transition:color var(--fast),border-color var(--fast)}
 .telephone:hover{color:var(--red);border-color:var(--red)}
@@ -301,7 +301,7 @@ footer .legal-links a{display:inline-flex;align-items:center;min-height:44px}
   footer .frame{flex-wrap:wrap}
 }
 @media(max-width:620px){
-  .bio{grid-template-columns:1fr}
+  .bio{grid-template-columns:1fr;gap:32px}
   .partners ul{grid-template-columns:1fr}
   .servicephotos{grid-template-columns:1fr 1fr}
 }
