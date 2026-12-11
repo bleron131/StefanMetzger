@@ -41,9 +41,9 @@ function respond(bool $ok, string $message, int $status = 200): never
     $text = htmlspecialchars($message, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     echo '<!doctype html><html lang="de-CH"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
-        . '<title>' . $title . ' · Malergeschäft Stefan Metzger</title><link rel="stylesheet" href="/css/style.css"></head>'
+        . '<title>' . $title . ' · Malergeschäft Stefan Metzger</title><link rel="stylesheet" href="css/style.css"></head>'
         . '<body><main class="page frame"><p class="eyebrow">Kontakt</p><h1>' . $title . '</h1>'
-        . '<p class="lead">' . $text . '</p><a class="cta" href="/#kontakt">Zurück zur Website <span aria-hidden="true">→</span></a>'
+        . '<p class="lead">' . $text . '</p><a class="cta" href="./#kontakt">Zurück zur Website <span aria-hidden="true">→</span></a>'
         . '</main></body></html>';
     exit;
 }
