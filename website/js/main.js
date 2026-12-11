@@ -100,14 +100,31 @@
     onSwipe(photo, changeSlide);
   }
 
-  /* ---------- Vorher / Nachher ---------- */
-  const modes = $$('[data-mode]');
-  modes.forEach(button => button.addEventListener('click', () => {
-    const mode = button.dataset.mode;
-    $('#before').hidden = mode === 'after';
-    $('#after').hidden = mode === 'before';
-    modes.forEach(o => o.setAttribute('aria-pressed', String(o === button)));
-  }));
+  /* ---------- Vorher / Nachher (Schieberegler) ---------- */
+  const compare = $('#compare');
+  if (compare) {
+    const range = $('.compare-range', compare);
+    const set = v => {
+      v = Math.min(100, Math.max(0, Number(v)));
+      compare.style.setProperty('--pos', v + '%');
+      range.setAttribute('aria-valuetext', Math.round(v) + ' % Vorher, ' + Math.round(100 - v) + ' % Nachher');
+    };
+    range.addEventListener('input', () => set(range.value));
+    // Ziehen an beliebiger Stelle im Bild (Maus und Finger), Seite bleibt vertikal scrollbar
+    let dragging = false;
+    const fromPointer = e => {
+      const r = compare.getBoundingClientRect();
+      range.value = ((e.clientX - r.left) / r.width) * 100;
+      set(range.value);
+    };
+    range.addEventListener('pointerdown', e => {
+      e.preventDefault(); range.focus({ preventScroll: true });
+      dragging = true; range.setPointerCapture(e.pointerId); fromPointer(e);
+    });
+    range.addEventListener('pointermove', e => { if (dragging) fromPointer(e); });
+    ['pointerup', 'pointercancel'].forEach(ev => range.addEventListener(ev, () => { dragging = false; }));
+    set(range.value);
+  }
 
   /* ---------- Bildergalerie ---------- */
   const tiles = $$('.tile'), filters = $$('.filters button'), more = $('#more'), box = $('#lightbox');

@@ -26,10 +26,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/bodoni-moda-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261212">
+<link rel="stylesheet" href="css/style.css?v=20261213">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HousePainter","@id":"https://www.maler-metzger.ch/#betrieb","name":"Malergeschäft Stefan Metzger","description":"Malerarbeiten innen und aussen, Fassadenrenovationen, Tapezier-, Spritz- und Gipserarbeiten, dekorative Maltechniken und Farbberatung im Zürcher Oberland.","url":"https://www.maler-metzger.ch/","telephone":"+41794464283","image":["https://www.maler-metzger.ch/img/og-image.jpg","https://www.maler-metzger.ch/img/fassade-giebel-rotbraun.webp"],"logo":"https://www.maler-metzger.ch/apple-touch-icon.png","founder":{"@type":"Person","name":"Stefan Metzger"},"address":{"@type":"PostalAddress","postalCode":"8626","addressLocality":"Ottikon (Gossau ZH)","addressRegion":"ZH","addressCountry":"CH"},"areaServed":[{"@type":"AdministrativeArea","name":"Zürcher Oberland"},{"@type":"AdministrativeArea","name":"Kanton Zürich"}],"knowsAbout":["Malerarbeiten","Fassadenrenovation","Tapezierarbeiten","Spritzarbeiten","Gipserarbeiten","Dekorative Maltechniken","Farbberatung"],"sameAs":["https://www.facebook.com/Stefan-Metzger-Malergesch%C3%A4ft-166258633478956/"]}</script>
 <link rel="preload" href="img/fassade-giebel-rotbraun.avif" as="image" type="image/avif" fetchpriority="high">
-<script src="js/main.js?v=20261212" defer></script>
+<script src="js/main.js?v=20261213" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -125,15 +125,15 @@
 <section class="work" id="einblick">
 <div class="frame">
 <div class="pair" data-reveal>
-<div class="pictures">
-<figure id="before"><picture><source type="image/avif" srcset="img/vorher-holzfassade.avif"><img src="img/vorher-holzfassade.webp" width="250" height="500" alt="Dunkle verwitterte Holzfassade vor der Renovation" loading="lazy" decoding="async"></picture><figcaption>Vorher</figcaption></figure>
-<figure id="after"><picture><source type="image/avif" srcset="img/nachher-holzfassade.avif"><img src="img/nachher-holzfassade.webp" width="250" height="500" alt="Dieselbe Fassade nach der Renovation in Blaugrau" loading="lazy" decoding="async"></picture><figcaption>Nachher</figcaption></figure>
-</div>
-<div class="pair-actions" role="group" aria-label="Fotoansicht wählen">
-<button type="button" data-mode="before" aria-pressed="false">Vorher</button>
-<button type="button" data-mode="both" aria-pressed="true">Vergleichen</button>
-<button type="button" data-mode="after" aria-pressed="false">Nachher</button>
-</div>
+<figure class="compare" id="compare">
+<picture><source type="image/avif" srcset="img/nachher-holzfassade.avif"><img class="compare-after" src="img/nachher-holzfassade.webp" width="250" height="500" alt="Nachher: dieselbe Fassade nach der Renovation in Blaugrau" loading="lazy" decoding="async"></picture>
+<div class="compare-before"><picture><source type="image/avif" srcset="img/vorher-holzfassade.avif"><img src="img/vorher-holzfassade.webp" width="250" height="500" alt="Vorher: dunkle verwitterte Holzfassade vor der Renovation" loading="lazy" decoding="async"></picture></div>
+<span class="compare-tag compare-tag--before" aria-hidden="true">Vorher</span>
+<span class="compare-tag compare-tag--after" aria-hidden="true">Nachher</span>
+<span class="compare-handle" aria-hidden="true"><span>‹ ›</span></span>
+<input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Vorher-Nachher-Regler: links altes, rechts neues Bild" aria-valuetext="50 % Vorher, 50 % Nachher">
+</figure>
+<p class="compare-hint">Regler ziehen: links vorher, rechts nachher</p>
 </div>
 <div class="work-copy" data-reveal>
 <p class="eyebrow">Fassadenrenovation</p>
