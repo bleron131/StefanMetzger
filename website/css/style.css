@@ -225,7 +225,7 @@ footer .legal-links a{display:inline-flex;align-items:center;min-height:44px}
 
 /* ---------- Unterseiten (Impressum, Datenschutz, 404) ---------- */
 .page{padding-block:clamp(40px,6vw,80px) clamp(50px,7vw,100px)}
-.page h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1;margin:0 0 28px}
+.page h1{font-size:clamp(2.2rem,6vw,5rem);line-height:1;margin:0 0 28px;hyphens:auto;overflow-wrap:break-word}
 .page h2{font-size:clamp(1.6rem,2.6vw,2.2rem);margin:42px 0 12px;letter-spacing:-.04em}
 .page h3{font-size:1.05rem;margin:24px 0 6px}
 .page p,.page li{max-width:70ch}
@@ -292,8 +292,9 @@ footer .legal-links a{display:inline-flex;align-items:center;min-height:44px}
   .pair-actions button{padding:8px 10px}
 }
 @media(max-width:370px){
-  .wordmark{font-size:21px;gap:7px}
-  .wordmark small{font-size:10px;letter-spacing:.02em}
+  .wordmark{font-size:20px;gap:6px}
+  .wordmark span{white-space:nowrap}
+  .wordmark small{font-size:9.5px;letter-spacing:0}
   .menu{padding:6px 13px}
   header .frame{gap:10px}
 }
