@@ -77,7 +77,7 @@ nav a:last-child:hover{background:var(--red-dark);transform:translateY(-1px)}
 .hero :focus-visible{outline-color:var(--paper)}
 .place{display:flex;align-items:center;gap:10px}
 .place::before{content:"";height:1px;width:28px;background:currentColor}
-h1{font-size:clamp(4rem,8vw,8.7rem);line-height:.92;margin:24px 0}
+h1{font-size:clamp(3.4rem,6.3vw,6.1rem);line-height:.92;margin:24px 0}
 h1 em{font-weight:400;color:var(--rose)}
 .hero-copy p:not(.place){max-width:34ch;font-size:clamp(1rem,1.24vw,1.2rem)}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:28px}
