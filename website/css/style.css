@@ -56,7 +56,9 @@ header .frame{display:flex;align-items:center;justify-content:space-between;gap:
 .has-over header.over.solid{position:fixed;animation:slidein .4s var(--ease)}
 @keyframes slidein{from{transform:translateY(-100%)}to{transform:none}}
 .has-over header.over:not(.solid){background:transparent;border-color:transparent;color:#fff}
-.has-over header.over:not(.solid) .wordmark img{filter:grayscale(1) invert(1) contrast(1.4);mix-blend-mode:screen}
+.wordmark .figur-hell{display:none}
+.has-over header.over:not(.solid) .wordmark img{display:none}
+.has-over header.over:not(.solid) .wordmark .figur-hell{display:block;mix-blend-mode:normal}
 .has-over header.over:not(.solid) .menu{border-color:#fff}
 .has-over header.over:not(.solid) :focus-visible{outline-color:#fff}
 .wordmark{display:flex;align-items:center;gap:10px;font:29px/1 Atelier,Georgia,serif;letter-spacing:-.05em;text-decoration:none}
