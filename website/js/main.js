@@ -25,10 +25,21 @@
     });
   }
 
+  /* ---------- Kopfzeile über dem Titelbild ---------- */
+  // Ohne JavaScript bleibt die Kopfzeile immer hell und gut lesbar.
+  const header = $('header.over'), hero = $('.hero');
+  let overHero = false;
+  const paintHeader = () => { if (header) header.classList.toggle('solid', !overHero || (nav && nav.classList.contains('open'))); };
+  if (header && hero && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('has-over');
+    new IntersectionObserver(([e]) => { overHero = e.isIntersecting; paintHeader(); },
+      { rootMargin: '-80px 0px 0px 0px', threshold: 0 }).observe(hero);
+  }
+
   /* ---------- Menü (mobil) ---------- */
   const menu = $('.menu'), nav = $('#navigation');
   if (menu && nav) {
-    const toggleMenu = show => { menu.setAttribute('aria-expanded', String(show)); nav.classList.toggle('open', show); };
+    const toggleMenu = show => { menu.setAttribute('aria-expanded', String(show)); nav.classList.toggle('open', show); paintHeader(); };
     menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
     nav.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false); });
     document.addEventListener('keydown', e => {
@@ -66,41 +77,6 @@
   /* Bild weich einblenden */
   function fadeIn(img) {
     if (!reduceMotion.matches && img.animate) img.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
-  }
-
-  /* ---------- Projektbilder im Kopfbereich ---------- */
-  const slides = [
-    { src: 'fassade-balkon', gross: true, title: 'Fassade mit Holzbalkon', alt: 'Helle Fassade mit Holzbalkon, davor das Firmenfahrzeug' },
-    { src: 'fassade-giebel-rotbraun', title: 'Holzfassade mit Fensterläden', alt: 'Rotbraunes Holzhaus mit grünen Fensterläden' },
-    { src: 'innen-kueche-rot', gross: true, title: 'Farbe in der Küche', alt: 'Glänzend rote Küchenfronten vor einer warmgelben Wand' },
-    { src: 'innen-wohnzimmer', gross: true, title: 'Ein Wohnraum in Naturtönen', alt: 'Wohnraum mit cremefarbenen Wänden und Holzmöbeln' },
-    { src: 'innen-farblinien', gross: true, title: 'Linien an der Wand', alt: 'Violette und rosa Farbstreifen entlang einer Innenwand' }
-  ];
-  const photo = $('#project');
-  if (photo) {
-    const source = $('#projectsource'), caption = $('#caption'), count = $('#count');
-    let active = 0, preloaded = false;
-    const preload = () => {
-      if (preloaded) return; preloaded = true;
-      slides.slice(1).forEach(s => { const i = new Image(); i.src = base + 'img/' + s.src + (supportsAvif ? '.avif' : '.webp'); });
-    };
-    const supportsAvif = !!(photo.currentSrc && photo.currentSrc.endsWith('.avif'));
-    const changeSlide = step => {
-      active = (active + step + slides.length) % slides.length;
-      const s = slides[active];
-      const set = ext => base + 'img/' + s.src + '.' + ext + (s.gross ? ' 900w, ' + base + 'img/' + s.src + '-gross.' + ext + ' 1800w' : '');
-      if (source) source.srcset = set('avif');
-      photo.srcset = set('webp');
-      photo.src = base + 'img/' + s.src + '.webp';
-      photo.alt = s.alt;
-      caption.textContent = s.title;
-      count.textContent = (active + 1) + ' / ' + slides.length;
-      fadeIn(photo);
-    };
-    $('#prev').addEventListener('click', () => changeSlide(-1));
-    $('#next').addEventListener('click', () => changeSlide(1));
-    ['pointerenter', 'focusin', 'touchstart'].forEach(ev => $('.project-nav').addEventListener(ev, preload, { once: true, passive: true }));
-    onSwipe(photo, changeSlide);
   }
 
   /* ---------- Vorher / Nachher (Schieberegler) ---------- */
