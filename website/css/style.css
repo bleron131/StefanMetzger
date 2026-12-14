@@ -43,7 +43,6 @@ h2{font-size:clamp(2.6rem,5vw,5rem);line-height:1;text-wrap:balance}
 .skip{position:absolute;left:1rem;top:-5rem;background:#fff;padding:10px 14px;border-radius:10px;z-index:30;transition:transform var(--fast) var(--ease)}
 .skip:focus{top:1rem}
 
-.eyebrow{font:clamp(22px,1.9vw,26px)/1.1 Script,cursive;color:var(--red);margin-bottom:10px}
 
 /* ---------- Buttons ---------- */
 .cta{display:flex;align-items:center;gap:12px;width:fit-content;min-height:48px;padding:13px 24px;border-radius:34px;text-decoration:none;font-weight:700;font-size:.95rem;letter-spacing:.01em;transition:background-color var(--fast),color var(--fast)}
